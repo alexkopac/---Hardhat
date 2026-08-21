@@ -1,0 +1,50 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-5ef91e244bb4e62da8e86bb7220e480552ef0919",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/Calculator.sol": "project/contracts/Calculator.sol",
+    "contracts/CalculatorUser.sol": "project/contracts/CalculatorUser.sol",
+    "contracts/ICalculator.sol": "project/contracts/ICalculator.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Calculator.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\nimport \"./ICalculator.sol\";\n\ncontract Calculator is ICalculator {\n    function add(uint256 a, uint256 b) external pure override returns (uint256) {\n        return a + b;\n    }\n\n    function subtract(uint256 a, uint256 b) external pure override returns (uint256) {\n        return a - b;\n    }\n\n    function multiply(uint256 a, uint256 b) external pure override returns (uint256) {\n        return a * b;\n    }\n\n    function divide(uint256 a, uint256 b) external pure override returns (uint256) {\n        require(b != 0, \"Division by zero is not allowed\");\n        return a / b;\n    }\n}"
+      },
+      "project/contracts/CalculatorUser.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\nimport \"./ICalculator.sol\";\n\ncontract CalculatorUser {\n    function calculateAdd(address calculator, uint256 a, uint256 b) external view returns (uint256) {\n        return ICalculator(calculator).add(a, b);\n    }\n\n    function calculateSubtract(address calculator, uint256 a, uint256 b) external view returns (uint256) {\n        return ICalculator(calculator).subtract(a, b);\n    }\n\n    function calculateMultiply(address calculator, uint256 a, uint256 b) external view returns (uint256) {\n        return ICalculator(calculator).multiply(a, b);\n    }\n\n    function calculateDivide(address calculator, uint256 a, uint256 b) external view returns (uint256) {\n        return ICalculator(calculator).divide(a, b);\n    }\n}"
+      },
+      "project/contracts/ICalculator.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ninterface ICalculator {\n    function add(uint256 a, uint256 b) external pure returns (uint256);\n    function subtract(uint256 a, uint256 b) external pure returns (uint256);\n    function multiply(uint256 a, uint256 b) external pure returns (uint256);\n    function divide(uint256 a, uint256 b) external pure returns (uint256);\n}"
+      }
+    }
+  }
+}

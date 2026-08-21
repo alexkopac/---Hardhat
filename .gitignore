@@ -1,0 +1,4 @@
+echo "node_modules" > .gitignore
+echo "cache" >> .gitignore
+echo "artifacts" >> .gitignore
+echo ".env" >> .gitignore
